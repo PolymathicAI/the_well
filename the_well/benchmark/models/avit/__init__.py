@@ -140,7 +140,7 @@ class AxialAttentionBlock(nn.Module):
             self.head_split = "b h w (he c) -> b h w he c"
             self.spatial_permutations = [
                 ("b h w he c -> b h he w c", "b h he w c -> b h w (he c)"),
-                ("b h he w c -> b h w he c", "b h w he c -> b h w (he c)"),
+                ("b h he w c -> b w he h c", "b w he h c -> b h w (he c)"),
             ]
 
         elif n_spatial_dims == 3:
